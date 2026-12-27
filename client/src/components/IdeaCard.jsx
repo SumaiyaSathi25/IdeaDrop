@@ -11,7 +11,7 @@ function IdeaCard({ idea, onVote, onReport }) {
   };
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-slate-200/60 sm:p-7">
+    <article className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-200 hover:shadow-xl hover:shadow-slate-200/60 sm:p-7">
       <div className="mb-5 flex items-center justify-between gap-3">
         <span
           className={`rounded-full px-3 py-1.5 text-xs font-bold ring-1 ring-inset ${colors[idea.category] || colors.Other}`}
@@ -31,11 +31,11 @@ function IdeaCard({ idea, onVote, onReport }) {
         </span>
       )}
 
-      <h3 className="mb-3 break-words text-xl font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-indigo-700">
+      <h3 className="mb-3 wrap-break-word text-xl font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-teal-700">
         {idea.title}
       </h3>
 
-      <p className="mb-7 flex-1 break-words whitespace-pre-wrap text-sm leading-7 text-slate-500">
+      <p className="mb-7 flex-1 wrap-break-word whitespace-pre-wrap text-sm leading-7 text-slate-500">
         {idea.description}
       </p>
 
@@ -54,8 +54,8 @@ function IdeaCard({ idea, onVote, onReport }) {
           onClick={() => onVote(idea._id)}
           className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
             idea.voted
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-200 hover:bg-indigo-700"
-              : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+              ? "bg-teal-600 text-white shadow-md shadow-teal-200 hover:bg-teal-700"
+              : "bg-teal-50 text-teal-700 hover:bg-teal-100"
           }`}
         >
           <ThumbsUp size={16} />

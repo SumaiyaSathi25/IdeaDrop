@@ -31,11 +31,11 @@ function IdeaCard({ idea, onVote, onReport }) {
         </span>
       )}
 
-      <h3 className="mb-3 break-words text-xl font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-teal-700">
+      <h3 className="mb-3 wrap-break-word text-xl font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-teal-700">
         {idea.title}
       </h3>
 
-      <p className="mb-7 flex-1 break-words whitespace-pre-wrap text-sm leading-7 text-slate-500">
+      <p className="mb-7 flex-1 wrap-break-word whitespace-pre-wrap text-sm leading-7 text-slate-500">
         {idea.description}
       </p>
 

@@ -3,7 +3,7 @@ import { Lightbulb, ArrowDown } from "lucide-react";
 function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#dedfd7] bg-[#f8f7f2]">
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <a
           href="/"
           className="inline-flex items-center gap-3"

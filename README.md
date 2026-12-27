@@ -135,18 +135,7 @@ npm install
 
 Create a `.env` file inside the `server` directory.
 
-Use your own values for the following variables:
 
-```env
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-ADMIN_USERNAME=your_admin_username
-ADMIN_PASSWORD_HASH=your_admin_password_hash
-CLIENT_URL=http://localhost:5173
-```
-
-Never commit actual environment variables or
-credentials to the repository.
 
 ### 4. Start the Backend
 

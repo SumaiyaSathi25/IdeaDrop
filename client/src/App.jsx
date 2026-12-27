@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Search, Plus, Trash2, Clock } from "lucide-react";
 
 import Navbar from "./components/Navbar";
@@ -42,7 +42,7 @@ function PublicApp() {
   const [success, setSuccess] = useState("");
 
   const [deletionTokens, setDeletionTokens] = useState(readDeletionTokens);
-  const [currentTime, setCurrentTime] = useState(Date.now());
+  const [currentTime, setCurrentTime] = useState(() => Date.now());
 
   const [lastSubmission, setLastSubmission] = useState(() => {
     try {
@@ -63,7 +63,7 @@ function PublicApp() {
     return () => clearInterval(timer);
   }, []);
 
-  const fetchIdeas = async () => {
+  const fetchIdeas = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -91,11 +91,23 @@ function PublicApp() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, category, sort, voterId]);
 
   useEffect(() => {
-    fetchIdeas();
-  }, [search, category, sort]);
+    const timer = setTimeout(() => {
+      void fetchIdeas();
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [fetchIdeas]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void fetchIdeas();
+    }, 250);
+
+    return () => clearTimeout(timer);
+  }, [fetchIdeas]);
 
   // Submit a new idea.
   const handleAddIdea = async (formData) => {
@@ -132,6 +144,7 @@ function PublicApp() {
       throw new Error(
         err.response?.data?.message ||
           "Could not submit your idea. Please try again.",
+        { cause: err },
       );
     }
   };
@@ -262,7 +275,7 @@ function PublicApp() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#f8f7f2]">
       <Navbar />
       <Hero />
 
@@ -272,7 +285,7 @@ function PublicApp() {
       >
         <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-indigo-600">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-teal-600">
               Community ideas
             </p>
 
@@ -290,7 +303,7 @@ function PublicApp() {
               setSuccess("");
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 font-bold text-white shadow-lg shadow-teal-200 transition hover:bg-teal-700"
           >
             <Plus size={18} />
             Share an Idea
@@ -305,10 +318,10 @@ function PublicApp() {
 
         {/* Latest submission section */}
         {lastSubmission && (
-          <div className="mb-8 rounded-2xl border border-indigo-100 bg-white p-5 shadow-sm">
+          <div className="mb-8 rounded-2xl border border-teal-100 bg-white p-5 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="mb-2 flex items-center gap-2 text-sm font-bold text-indigo-700">
+                <div className="mb-2 flex items-center gap-2 text-sm font-bold text-teal-700">
                   <Clock size={16} />
                   Your latest submission
                 </div>
@@ -348,14 +361,14 @@ function PublicApp() {
               placeholder="Search ideas..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-50"
             />
           </div>
 
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500"
           >
             {[
               "All",
@@ -375,7 +388,7 @@ function PublicApp() {
           <select
             value={sort}
             onChange={(event) => setSort(event.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500"
           >
             <option value="newest">Newest first</option>
             <option value="popular">Most popular</option>
@@ -406,7 +419,7 @@ function PublicApp() {
 
             <button
               onClick={() => setShowForm(true)}
-              className="mt-5 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white hover:bg-indigo-700"
+              className="mt-5 rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white hover:bg-teal-700"
             >
               Share your idea
             </button>

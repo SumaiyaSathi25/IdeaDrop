@@ -71,7 +71,7 @@ function IdeaForm({ onSubmit, onClose }) {
       <div className="my-auto w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
         <div className="mb-7 flex items-start justify-between">
           <div>
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-600">
               <Lightbulb size={25} />
             </div>
             <h2 className="text-2xl font-extrabold text-slate-900">
@@ -105,7 +105,7 @@ function IdeaForm({ onSubmit, onClose }) {
               minLength={5}
               maxLength={100}
               placeholder="Give your idea a clear title"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-50"
             />
             <p className="mt-1 text-right text-xs text-slate-400">
               {formData.title.length}/100
@@ -125,7 +125,7 @@ function IdeaForm({ onSubmit, onClose }) {
               maxLength={1000}
               rows={5}
               placeholder="Explain your idea and how it could help..."
-              className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-6 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm leading-6 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-50"
             />
             <p className="mt-1 text-right text-xs text-slate-400">
               {formData.description.length}/1000
@@ -140,7 +140,7 @@ function IdeaForm({ onSubmit, onClose }) {
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-50"
             >
               {categories.map((category) => (
                 <option key={category} value={category}>
@@ -161,7 +161,7 @@ function IdeaForm({ onSubmit, onClose }) {
               onChange={handleChange}
               maxLength={50}
               placeholder="Anonymous"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-50"
             />
           </div>
 
@@ -179,7 +179,7 @@ function IdeaForm({ onSubmit, onClose }) {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-teal-700 disabled:opacity-60"
           >
             <Send size={17} />
             {submitting ? "Submitting..." : "Submit for review"}

@@ -75,7 +75,7 @@ function AdminLogin({ onLogin }) {
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-12 flex items-center justify-center">
       <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600">
           <ShieldCheck size={28} />
         </div>
 
@@ -98,7 +98,7 @@ function AdminLogin({ onLogin }) {
               onChange={(e) => setUsername(e.target.value)}
               required
               autoComplete="username"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
               placeholder="Admin username"
             />
           </div>
@@ -114,7 +114,7 @@ function AdminLogin({ onLogin }) {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
               placeholder="Admin password"
             />
           </div>
@@ -128,7 +128,7 @@ function AdminLogin({ onLogin }) {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-3 font-semibold text-white transition hover:bg-teal-700 disabled:opacity-60"
           >
             <LockKeyhole size={18} />
             {loading ? "Signing in..." : "Sign in"}
@@ -220,11 +220,15 @@ function AdminDashboard() {
   }, [token, activeTab]);
 
   useEffect(() => {
-    if (token) {
-      fetchIdeas();
-      fetchStats();
-    }
-  }, [token, activeTab, fetchIdeas, fetchStats]);
+    if (!token) return;
+
+    const timer = setTimeout(() => {
+      void fetchIdeas();
+      void fetchStats();
+    }, 0);
+
+    return () => clearTimeout(timer);
+  }, [token, fetchIdeas, fetchStats]);
 
   const performAction = async (idea, action) => {
     setActionId(idea._id);
@@ -314,7 +318,7 @@ function AdminDashboard() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-indigo-600 p-2 text-white">
+            <div className="rounded-xl bg-teal-600 p-2 text-white">
               <ShieldCheck size={23} />
             </div>
 
@@ -347,7 +351,7 @@ function AdminDashboard() {
             label="Total Ideas"
             value={stats.total}
             icon={FileText}
-            color="bg-indigo-50 text-indigo-600"
+            color="bg-teal-50 text-teal-600"
           />
           <StatCard
             label="Pending"
@@ -412,7 +416,7 @@ function AdminDashboard() {
                   onClick={() => setActiveTab(tab.value)}
                   className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
                     activeTab === tab.value
-                      ? "bg-indigo-600 text-white"
+                      ? "bg-teal-600 text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
@@ -433,7 +437,7 @@ function AdminDashboard() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search ideas..."
-                className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -487,7 +491,7 @@ function AdminDashboard() {
                           {idea.status}
                         </span>
 
-                        <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">
+                        <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700">
                           {idea.category}
                         </span>
 

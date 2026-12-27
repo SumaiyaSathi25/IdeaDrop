@@ -2,38 +2,37 @@ import { Lightbulb, ArrowUpRight } from "lucide-react";
 
 function Footer() {
   return (
-    <footer id="about" className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+    <footer id="about" className="border-t border-[#dedfd7] bg-[#f8f7f2]">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <a href="/" className="inline-flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
-                <Lightbulb size={22} />
-              </div>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0f766e] text-white">
+                <Lightbulb size={22} strokeWidth={2.2} />
+              </span>
 
-              <span className="text-xl font-extrabold tracking-tight text-slate-900">
-                Idea<span className="text-indigo-600">Drop</span>
+              <span className="text-xl font-extrabold tracking-tight text-[#172c2a]">
+                Idea<span className="text-[#0f766e]">Drop</span>
               </span>
             </a>
 
-            <p className="mt-4 max-w-sm text-sm leading-7 text-slate-500">
-              A place where people share ideas, discover new perspectives, and
-              inspire meaningful change.
+            <p className="mt-4 max-w-md text-sm leading-6 text-slate-600">
+              A moderated community platform for sharing and exploring ideas
+              without registration.
             </p>
           </div>
 
           <a
             href="#explore"
-            className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600 transition hover:text-indigo-800"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-teal-800 hover:text-teal-600"
           >
-            Explore the community
-            <ArrowUpRight size={17} />
+            Explore ideas
+            <ArrowUpRight size={16} />
           </a>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-slate-100 pt-6 text-xs font-medium text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} IdeaDrop. All rights reserved.</p>
-          <p>Built to share ideas and inspire innovation.</p>
+        <div className="mt-8 border-t border-[#dedfd7] pt-5 text-xs text-slate-500">
+          © {new Date().getFullYear()} IdeaDrop
         </div>
       </div>
     </footer>
